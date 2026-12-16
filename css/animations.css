@@ -1,0 +1,16 @@
+.hero::before { position: absolute; z-index: 0; inset: 0; content: ""; background: linear-gradient(180deg, rgb(0 0 0 / 22%), rgb(0 0 0 / 32%) 54%, rgb(0 0 0 / 48%)); pointer-events: none; }
+.reveal-pending { opacity: 0; transform: translateY(22px); }
+.reveal-visible { opacity: 1; transform: translateY(0); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.25,1); }
+.picture img, .gallery-grid img, .image-tile img { transition: transform .6s cubic-bezier(.2,.7,.25,1); }
+.picture:hover img, .gallery-grid > :hover img, .image-tile:hover img { transform: scale(1.035); }
+.button, .text-link, nav a { transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
+
+@keyframes scroll-cue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal-pending { opacity: 1; transform: none; }
+}

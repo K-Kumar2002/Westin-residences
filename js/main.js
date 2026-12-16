@@ -1,0 +1,141 @@
+const filters = document.querySelectorAll('[data-plan-filter]');
+const plans = document.querySelectorAll('[data-plan]');
+
+for (const filter of filters) {
+  filter.addEventListener('click', () => {
+    filters.forEach(item => item.setAttribute('aria-pressed', String(item === filter)));
+    const selection = filter.dataset.planFilter;
+    plans.forEach(plan => {
+      plan.hidden = selection !== 'all' && selection !== plan.dataset.plan;
+    });
+  });
+}
+
+const estimator = document.querySelector('#estimate-plan');
+const estimateTotal = document.querySelector('#estimate-total');
+const estimateArea = document.querySelector('#estimate-area');
+const estimateRate = document.querySelector('#estimate-rate');
+const rupees = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  maximumFractionDigits: 0
+});
+const areaNum = new Intl.NumberFormat('en-IN');
+
+function updateEstimate() {
+  const { area, rate } = estimator.selectedOptions[0].dataset;
+  estimateTotal.value = rupees.format(Number(area) * Number(rate));
+  if (estimateArea) estimateArea.textContent = `${areaNum.format(Number(area))} sq ft`;
+  if (estimateRate) estimateRate.textContent = `${rupees.format(Number(rate))} / sq ft`;
+}
+
+estimator.addEventListener('change', updateEstimate);
+updateEstimate();
+
+const amenities = document.querySelectorAll('.directory details');
+const amenityImage = document.querySelector('.amenity-photo img');
+const amenityCaption = document.querySelector('.amenity-photo figcaption');
+
+for (const category of amenities) {
+  category.addEventListener('toggle', () => {
+    if (!category.open) return;
+    for (const other of amenities) {
+      if (category !== other) other.open = false;
+    }
+    amenityImage.src = `assets/images/amenities/${category.dataset.photo}.jpg`;
+    amenityImage.alt = category.dataset.label;
+    amenityCaption.textContent = category.dataset.label;
+  });
+}
+
+const tourStart = document.getElementById('load-tour');
+const tourLink = document.getElementById('tour-link');
+const isMobileOrTablet = window.matchMedia('(max-width: 1040px), (pointer: coarse)');
+
+if (tourStart && tourLink) {
+  tourStart.addEventListener('click', () => {
+    if (isMobileOrTablet.matches) {
+      window.location.assign(tourLink.href);
+      return;
+    }
+    const frame = document.createElement('iframe');
+    frame.src = tourLink.href;
+    frame.title = 'The Westin Residences Gurugram 360° balcony views';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.style.width = '100%';
+    frame.style.height = '100%';
+    frame.style.border = '0';
+    tourStart.replaceWith(frame);
+    frame.focus({ preventScroll: true });
+  });
+}
+
+function animateCounters() {
+  const counters = document.querySelectorAll('[data-counter]');
+  for (const counter of counters) {
+    const target = Number(counter.dataset.counter);
+    const decimals = (counter.dataset.counter.split('.')[1] || '').length;
+    const prefix = counter.dataset.prefix || '';
+    const suffix = counter.dataset.suffix || '';
+    const duration = 1400;
+    const start = performance.now();
+
+    function update(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      const value = (target * eased).toFixed(decimals);
+      counter.textContent = `${prefix}${value}${suffix}`;
+      if (progress < 1) window.requestAnimationFrame(update);
+    }
+
+    window.requestAnimationFrame(update);
+  }
+}
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heroVideo = document.querySelector('.hero-video');
+
+if (heroVideo) {
+  const startHeroVideo = () => {
+    heroVideo.muted = true;
+    heroVideo.defaultMuted = true;
+    if (!heroVideo.paused) return;
+    const playPromise = heroVideo.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(error => {
+        if (error.name !== 'AbortError') {
+          console.error('Hero video autoplay could not start.', error);
+        }
+      });
+    }
+  };
+
+  heroVideo.addEventListener('error', () => {
+    console.error(`Hero video failed to load: ${heroVideo.currentSrc || heroVideo.src}`, heroVideo.error);
+  });
+
+  if (reduceMotion) {
+    heroVideo.pause();
+  } else {
+    heroVideo.addEventListener('canplay', startHeroVideo, { once: true });
+    startHeroVideo();
+  }
+}
+
+if ('IntersectionObserver' in window && !reduceMotion) {
+  const revealObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove('reveal-pending');
+      entry.target.classList.add('reveal-visible');
+      if (entry.target.classList.contains('metrics')) animateCounters();
+      revealObserver.unobserve(entry.target);
+    }
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('main > section').forEach(section => {
+    section.classList.add('reveal-pending');
+    revealObserver.observe(section);
+  });
+}

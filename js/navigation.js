@@ -1,0 +1,88 @@
+const menuButton = document.querySelector('.menu-toggle');
+const menuClose = document.querySelector('.menu-close');
+const navigation = document.querySelector('#navigation');
+const header = document.querySelector('.header');
+const backToTop = document.querySelector('.back-to-top');
+const favoritesButton = document.querySelector('.favorites-toggle');
+
+function setMenuOpen(isOpen, restoreFocus = false) {
+  navigation.classList.toggle('open', isOpen);
+  navigation.setAttribute('aria-hidden', String(!isOpen));
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+  document.body.classList.toggle('menu-open', isOpen);
+  if (isOpen) menuClose.focus();
+  else if (restoreFocus) menuButton.focus();
+}
+
+menuButton.addEventListener('click', () => setMenuOpen(!navigation.classList.contains('open')));
+menuClose.addEventListener('click', () => setMenuOpen(false, true));
+
+navigation.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenuOpen(false);
+});
+
+document.addEventListener('keydown', event => {
+  if (!navigation.classList.contains('open')) return;
+  if (event.key === 'Escape') {
+    setMenuOpen(false, true);
+    return;
+  }
+  if (event.key === 'Tab') {
+    const focusable = [...navigation.querySelectorAll('a[href], button:not([disabled])')];
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !navigation.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !navigation.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+favoritesButton.addEventListener('click', () => {
+  const isSaved = favoritesButton.getAttribute('aria-pressed') !== 'true';
+  favoritesButton.setAttribute('aria-pressed', String(isSaved));
+  favoritesButton.setAttribute('aria-label', isSaved ? 'Remove from favorites' : 'Add to favorites');
+});
+
+const chipLinks = [...document.querySelectorAll('.pd-chips a[href^="#"]')];
+const chipTargets = chipLinks
+  .map(link => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+  .filter(item => item.section);
+
+function updateHeader() {
+  document.documentElement.style.setProperty('--nav-offset', `${header.offsetHeight}px`);
+  header.classList.toggle('is-scrolled', window.scrollY > 24);
+  backToTop.classList.toggle('is-visible', window.scrollY > 420);
+
+  if (chipTargets.length) {
+    const offset = header.offsetHeight + 80;
+    let active = null;
+    for (const item of chipTargets) {
+      if (item.section.getBoundingClientRect().top <= offset) active = item.link;
+    }
+    chipLinks.forEach(link => link.classList.toggle('is-active', link === active));
+  }
+}
+
+const isCompactNav = () => window.matchMedia('(max-width: 1040px)').matches;
+
+function syncNavAria() {
+  if (!isCompactNav()) {
+    navigation.setAttribute('aria-hidden', 'false');
+    if (navigation.classList.contains('open')) setMenuOpen(false);
+  } else {
+    navigation.setAttribute('aria-hidden', String(!navigation.classList.contains('open')));
+  }
+}
+
+updateHeader();
+syncNavAria();
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('resize', () => {
+  updateHeader();
+  syncNavAria();
+}, { passive: true });
