@@ -48,23 +48,45 @@ favoritesButton.addEventListener('click', () => {
   favoritesButton.setAttribute('aria-label', isSaved ? 'Remove from favorites' : 'Add to favorites');
 });
 
+const heroSection = document.querySelector('.hero');
+const chipsRow = document.querySelector('.pd-chips-row');
+const chipBar = document.querySelector('.pd-chips');
 const chipLinks = [...document.querySelectorAll('.pd-chips a[href^="#"]')];
 const chipTargets = chipLinks
   .map(link => ({ link, section: document.querySelector(link.getAttribute('href')) }))
   .filter(item => item.section);
+let lastActiveChip = null;
+
+function scrollActiveChipIntoView(active) {
+  if (!active || !chipsRow || chipsRow.scrollWidth <= chipsRow.clientWidth) return;
+  const targetLeft = active.offsetLeft - (chipsRow.clientWidth - active.offsetWidth) / 2;
+  const maxScroll = chipsRow.scrollWidth - chipsRow.clientWidth;
+  const clampedLeft = Math.max(0, Math.min(targetLeft, maxScroll));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  chipsRow.scrollTo({ left: clampedLeft, behavior: reduceMotion ? 'auto' : 'smooth' });
+}
 
 function updateHeader() {
   document.documentElement.style.setProperty('--nav-offset', `${header.offsetHeight}px`);
   header.classList.toggle('is-scrolled', window.scrollY > 24);
   backToTop.classList.toggle('is-visible', window.scrollY > 420);
 
+  const compact = isCompactNav();
+  const chipsStuck = compact && heroSection ? heroSection.getBoundingClientRect().bottom <= 0 : false;
+  document.body.classList.toggle('chips-stuck', chipsStuck);
+
   if (chipTargets.length) {
-    const offset = header.offsetHeight + 80;
+    const chipHeight = chipBar ? chipBar.offsetHeight : 48;
+    const offset = (chipsStuck ? 0 : header.offsetHeight) + chipHeight + 32;
     let active = null;
     for (const item of chipTargets) {
       if (item.section.getBoundingClientRect().top <= offset) active = item.link;
     }
     chipLinks.forEach(link => link.classList.toggle('is-active', link === active));
+    if (active !== lastActiveChip) {
+      lastActiveChip = active;
+      scrollActiveChipIntoView(active);
+    }
   }
 }
 
@@ -81,6 +103,10 @@ function syncNavAria() {
 
 updateHeader();
 syncNavAria();
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(updateHeader);
+}
+window.addEventListener('load', updateHeader, { passive: true });
 window.addEventListener('scroll', updateHeader, { passive: true });
 window.addEventListener('resize', () => {
   updateHeader();
