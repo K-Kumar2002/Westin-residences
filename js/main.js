@@ -157,7 +157,8 @@ const updatesNext = document.getElementById('updates-next');
 if (updatesTrack && updatesPrev && updatesNext) {
   const getStep = () => {
     const slide = updatesTrack.querySelector('.update-slide');
-    return slide ? slide.getBoundingClientRect().width + 20 : 340;
+    const gap = parseFloat(window.getComputedStyle(updatesTrack).gap) || 20;
+    return slide ? slide.getBoundingClientRect().width + gap : 340;
   };
 
   const scrollUpdates = direction => {

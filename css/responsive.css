@@ -987,52 +987,66 @@ nav a {
 .updates-head-actions {
   display: flex;
   align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+  gap: 24px;
+  flex-wrap: nowrap;
 }
 
 .carousel-controls {
   display: inline-flex;
-  gap: 8px;
+  gap: 10px;
 }
 
 .carousel-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   display: inline-grid;
   place-items: center;
   border: 1px solid var(--line);
+  border-radius: 50%;
   background: var(--paper);
   color: var(--deep);
-  font-size: 1rem;
+  font-size: 1.05rem;
   cursor: pointer;
-  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease, transform .25s ease;
 }
 
 .carousel-btn:hover {
   background: var(--deep);
   border-color: var(--deep);
   color: var(--gold-light);
+  transform: translateY(-1px);
 }
 
 .updates-carousel {
   display: flex;
-  gap: 20px;
+  gap: 24px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  padding-bottom: 12px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--gold) var(--cream);
+  padding: 4px 2px 14px;
+  scrollbar-width: none;
+}
+
+.updates-carousel::-webkit-scrollbar {
+  display: none;
 }
 
 .update-slide {
-  flex: 0 0 clamp(280px, 31vw, 390px);
+  flex: 0 0 calc((100% - 48px) / 3);
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   background: var(--cream);
   border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.update-slide:hover {
+  transform: translateY(-4px);
+  border-color: rgba(182, 154, 104, 0.55);
+  box-shadow: 0 16px 36px rgba(16, 42, 35, 0.1);
 }
 
 .update-photo {
@@ -1054,37 +1068,125 @@ nav a {
   transition: transform .5s cubic-bezier(.2, .7, .25, 1);
 }
 
-.update-photo:hover img {
+.update-slide:hover .update-photo img {
   transform: scale(1.04);
 }
 
 .update-photo span {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
-  background: rgba(12, 31, 26, .88);
+  right: 12px;
+  bottom: 12px;
+  background: rgba(12, 31, 26, .9);
   color: var(--gold-light);
-  padding: 5px 10px;
+  padding: 6px 11px;
   font: 500 .66rem/1.2 var(--ui);
   letter-spacing: .12em;
   text-transform: uppercase;
+  border: 1px solid rgba(182, 154, 104, 0.35);
 }
 
 .update-copy {
-  padding: 18px 20px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 26px;
 }
 
 .update-copy h3 {
-  margin-top: 6px;
-  font-size: 1.35rem;
+  margin-top: 8px;
+  font-size: 1.4rem;
   font-weight: 400;
 }
 
 .update-copy p:not(.eyebrow) {
-  margin-top: 8px;
-  font-size: .9rem;
+  margin-top: 10px;
+  font-size: .92rem;
+  line-height: 1.65;
   color: var(--muted);
 }
+
+@media (max-width: 960px) {
+  #updates .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .updates-head-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .updates-carousel {
+    gap: 16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .updates-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .update-slide {
+    flex: 0 0 calc((100% - 16px) / 2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 600px) {
+  .updates-head-actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .updates-head-actions .text-link {
+    font-size: .62rem;
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  .updates-carousel {
+    gap: 12px;
+    scroll-padding-inline: 0;
+  }
+
+  .update-slide {
+    flex: 0 0 100%;
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(16, 42, 35, 0.08);
+  }
+
+  .update-photo span {
+    font-size: .62rem;
+    padding: 5px 9px;
+  }
+
+  .update-copy {
+    padding: 16px 18px 20px;
+  }
+
+  .update-copy h3 {
+    font-size: 1.24rem;
+  }
+
+  .update-copy p:not(.eyebrow) {
+    font-size: .88rem;
+    line-height: 1.6;
+  }
+}
+
 
 @media (min-width: 961px) {
   #why-invest .section-head {
@@ -1486,104 +1588,6 @@ body.plans-unlocked .unit-card > button::after {
   color: var(--muted);
 }
 
-
-
-
-
-
-
-
-
-
-.carousel-btn {
-  width: 42px;
-  height: 42px;
-  display: inline-grid;
-  place-items: center;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  color: var(--deep);
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
-}
-
-.carousel-btn:hover {
-  background: var(--deep);
-  border-color: var(--deep);
-  color: var(--gold-light);
-}
-
-.updates-carousel {
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  padding-bottom: 12px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--gold) var(--cream);
-}
-
-.update-slide {
-  flex: 0 0 clamp(280px, 31vw, 390px);
-  scroll-snap-align: start;
-  display: flex;
-  flex-direction: column;
-  background: var(--cream);
-  border: 1px solid var(--line);
-}
-
-.update-photo {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: var(--deep);
-  overflow: hidden;
-  cursor: pointer;
-}
-
-.update-photo img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  display: block;
-  transition: transform .5s cubic-bezier(.2, .7, .25, 1);
-}
-
-.update-photo:hover img {
-  transform: scale(1.04);
-}
-
-.update-photo span {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  background: rgba(12, 31, 26, .88);
-  color: var(--gold-light);
-  padding: 5px 10px;
-  font: 500 .66rem/1.2 var(--ui);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-.update-copy {
-  padding: 18px 20px 22px;
-}
-
-.update-copy h3 {
-  margin-top: 6px;
-  font-size: 1.35rem;
-  font-weight: 400;
-}
-
-.update-copy p:not(.eyebrow) {
-  margin-top: 8px;
-  font-size: .9rem;
-  color: var(--muted);
-}
 
 
 
