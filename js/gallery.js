@@ -14,6 +14,7 @@ function showImage(trigger) {
   activeTrigger = trigger;
   const altText = trigger.querySelector('img')?.alt || '';
   const baseCaption = trigger.dataset.caption || altText;
+  preview.classList.remove('is-zoomed');
   preview.src = trigger.dataset.image;
   preview.alt = altText || baseCaption;
   caption.textContent = altText && baseCaption && !altText.toLowerCase().includes(baseCaption.toLowerCase())
@@ -30,8 +31,22 @@ function moveImage(direction) {
   showImage(triggers[nextIndex]);
 }
 
+preview.addEventListener('click', () => {
+  preview.classList.toggle('is-zoomed');
+});
+
 document.querySelectorAll('[data-image]').forEach(trigger => {
-  trigger.addEventListener('click', () => showImage(trigger));
+  trigger.addEventListener('click', () => {
+    if (trigger.closest('.plan-cards') && !document.body.classList.contains('plans-unlocked')) {
+      window.dispatchEvent(new CustomEvent('plan-unlock-required', { detail: { trigger } }));
+      return;
+    }
+    showImage(trigger);
+  });
+});
+
+window.addEventListener('plan-unlocked', event => {
+  if (event.detail?.trigger) showImage(event.detail.trigger);
 });
 
 previousButton.addEventListener('click', () => moveImage(-1));

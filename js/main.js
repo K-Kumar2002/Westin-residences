@@ -42,7 +42,8 @@ for (const category of amenities) {
     for (const other of amenities) {
       if (category !== other) other.open = false;
     }
-    amenityImage.src = `assets/images/amenities/${category.dataset.photo}.jpg`;
+    const photoFile = category.dataset.photo.includes('.') ? category.dataset.photo : `${category.dataset.photo}.jpg`;
+    amenityImage.src = `assets/images/amenities/${photoFile}`;
     amenityImage.alt = category.dataset.label;
     amenityCaption.textContent = category.dataset.label;
   });
@@ -71,20 +72,34 @@ if (tourStart && tourLink) {
   });
 }
 
+let countersAnimated = false;
+
+function resetCounters() {
+  const counters = document.querySelectorAll('[data-counter]');
+  for (const counter of counters) {
+    const decimals = (counter.dataset.counter.split('.')[1] || '').length;
+    const prefix = counter.dataset.prefix || '';
+    const suffix = counter.dataset.suffix || '';
+    counter.textContent = `${prefix}${(0).toFixed(decimals)}${suffix}`;
+  }
+}
+
 function animateCounters() {
+  if (countersAnimated) return;
+  countersAnimated = true;
   const counters = document.querySelectorAll('[data-counter]');
   for (const counter of counters) {
     const target = Number(counter.dataset.counter);
     const decimals = (counter.dataset.counter.split('.')[1] || '').length;
     const prefix = counter.dataset.prefix || '';
     const suffix = counter.dataset.suffix || '';
-    const duration = 1400;
+    const duration = 2200;
     const start = performance.now();
 
     function update(now) {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - (1 - progress) ** 3;
-      const value = (target * eased).toFixed(decimals);
+      const value = progress < 1 ? (target * eased).toFixed(decimals) : counter.dataset.counter;
       counter.textContent = `${prefix}${value}${suffix}`;
       if (progress < 1) window.requestAnimationFrame(update);
     }
@@ -124,12 +139,25 @@ if (heroVideo) {
 }
 
 if ('IntersectionObserver' in window && !reduceMotion) {
+  resetCounters();
+
+  const metricsRow = document.querySelector('.metrics-inner');
+  if (metricsRow) {
+    const counterObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        animateCounters();
+        counterObserver.unobserve(entry.target);
+      }
+    }, { threshold: 0.35 });
+    counterObserver.observe(metricsRow);
+  }
+
   const revealObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.remove('reveal-pending');
       entry.target.classList.add('reveal-visible');
-      if (entry.target.classList.contains('metrics')) animateCounters();
       revealObserver.unobserve(entry.target);
     }
   }, { threshold: 0.12 });
@@ -138,4 +166,19 @@ if ('IntersectionObserver' in window && !reduceMotion) {
     section.classList.add('reveal-pending');
     revealObserver.observe(section);
   });
+}
+
+const updatesTrack = document.getElementById('updates-track');
+const updatesPrev = document.getElementById('updates-prev');
+const updatesNext = document.getElementById('updates-next');
+
+if (updatesTrack && updatesPrev && updatesNext) {
+  const scrollUpdates = direction => {
+    const slide = updatesTrack.querySelector('.update-slide');
+    const step = slide ? slide.getBoundingClientRect().width + 20 : 340;
+    updatesTrack.scrollBy({ left: direction * step, behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+
+  updatesPrev.addEventListener('click', () => scrollUpdates(-1));
+  updatesNext.addEventListener('click', () => scrollUpdates(1));
 }
