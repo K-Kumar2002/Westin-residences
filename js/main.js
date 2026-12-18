@@ -155,12 +155,41 @@ const updatesPrev = document.getElementById('updates-prev');
 const updatesNext = document.getElementById('updates-next');
 
 if (updatesTrack && updatesPrev && updatesNext) {
-  const scrollUpdates = direction => {
+  const getStep = () => {
     const slide = updatesTrack.querySelector('.update-slide');
-    const step = slide ? slide.getBoundingClientRect().width + 20 : 340;
-    updatesTrack.scrollBy({ left: direction * step, behavior: reduceMotion ? 'auto' : 'smooth' });
+    return slide ? slide.getBoundingClientRect().width + 20 : 340;
+  };
+
+  const scrollUpdates = direction => {
+    const maxScroll = updatesTrack.scrollWidth - updatesTrack.clientWidth;
+    if (direction > 0 && updatesTrack.scrollLeft >= maxScroll - 4) {
+      updatesTrack.scrollTo({ left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      return;
+    }
+    if (direction < 0 && updatesTrack.scrollLeft <= 4) {
+      updatesTrack.scrollTo({ left: maxScroll, behavior: reduceMotion ? 'auto' : 'smooth' });
+      return;
+    }
+    updatesTrack.scrollBy({ left: direction * getStep(), behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
   updatesPrev.addEventListener('click', () => scrollUpdates(-1));
   updatesNext.addEventListener('click', () => scrollUpdates(1));
+
+  if (!reduceMotion) {
+    let updatesPaused = false;
+    const pause = () => { updatesPaused = true; };
+    const resume = () => { updatesPaused = false; };
+
+    updatesTrack.addEventListener('mouseenter', pause);
+    updatesTrack.addEventListener('mouseleave', resume);
+    updatesTrack.addEventListener('focusin', pause);
+    updatesTrack.addEventListener('focusout', resume);
+    updatesTrack.addEventListener('touchstart', pause, { passive: true });
+    updatesTrack.addEventListener('touchend', resume, { passive: true });
+
+    window.setInterval(() => {
+      if (!updatesPaused) scrollUpdates(1);
+    }, 3500);
+  }
 }
