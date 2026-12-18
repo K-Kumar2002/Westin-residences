@@ -25,19 +25,14 @@ export const projectData = {
     fourBhkLarge: { label: '4.5 BHK', saleableSqFt: 4328, brochureAltSqFt: 4329, carpetSqFt: 2211, balconySqFt: 585 }
   },
   pricing: [
-    { config: '3.5 BHK', sizeSqFt: 2673, baseRatePsf: 25750, indicativeFrom: '₹6.88 Cr*', note: 'After ₹250×3 TPR; special discounts for professionals; excludes PLC, GST, Possession, Club Membership & Usage Charges' },
-    { config: '3.5 BHK', sizeSqFt: 2939, baseRatePsf: 25750, indicativeFrom: '₹7.57 Cr*', note: 'After ₹250×3 TPR; special discounts for professionals; excludes PLC, GST, Possession, Club Membership & Usage Charges' },
-    { config: '4.5 BHK', sizeSqFt: 3750, baseRatePsf: 26750, indicativeFrom: '₹10.03 Cr*', note: 'After ₹250×3 TPR; special discounts for professionals; excludes PLC, GST, Possession, Club Membership & Usage Charges' },
-    { config: '4.5 BHK', sizeSqFt: 3962, baseRatePsf: 26750, indicativeFrom: '₹10.60 Cr*', note: 'After ₹250×3 TPR; special discounts for professionals; excludes PLC, GST, Possession, Club Membership & Usage Charges' },
-    { config: '4.5 BHK', sizeSqFt: 4328, baseRatePsf: 26750, indicativeFrom: '₹11.58 Cr*', note: 'After ₹250×3 TPR; special discounts for professionals; excludes PLC, GST, Possession, Club Membership & Usage Charges' }
+    { config: '3.5 BHK', sizeSqFt: 2673, baseRatePsf: 25750, indicativeFrom: '₹6.88 Cr*', note: 'Special discounts for professionals; excludes PLC, GST, Possession, Club Membership & Usage Charges' },
+    { config: '3.5 BHK', sizeSqFt: 2939, baseRatePsf: 25750, indicativeFrom: '₹7.57 Cr*', note: 'Special discounts for professionals; excludes PLC, GST, Possession, Club Membership & Usage Charges' },
+    { config: '4.5 BHK', sizeSqFt: 3750, baseRatePsf: 26750, indicativeFrom: '₹10.03 Cr*', note: 'Special discounts for professionals; excludes PLC, GST, Possession, Club Membership & Usage Charges' },
+    { config: '4.5 BHK', sizeSqFt: 3962, baseRatePsf: 26750, indicativeFrom: '₹10.60 Cr*', note: 'Special discounts for professionals; excludes PLC, GST, Possession, Club Membership & Usage Charges' },
+    { config: '4.5 BHK', sizeSqFt: 4328, baseRatePsf: 26750, indicativeFrom: '₹11.58 Cr*', note: 'Special discounts for professionals; excludes PLC, GST, Possession, Club Membership & Usage Charges' }
   ],
   paymentPlan: {
     summary: '35:30:35 Possession-Linked Payment Plan',
-    tpr: [
-      '₹250 psf applicable on demand Within 120 Days from Booking',
-      '₹250 psf applicable on demand Completion of Super Structure',
-      '₹250 psf applicable on demand Offer of Possession'
-    ],
     milestones: [
       { stage: 'Booking (35%)', milestone: 'On Booking', share: '9% of TCV' },
       { stage: 'Booking (35%)', milestone: 'Within 45 Days', share: '11% of TCV' },
