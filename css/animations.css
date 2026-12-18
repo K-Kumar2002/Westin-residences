@@ -1,4 +1,4 @@
-.hero::before { position: absolute; z-index: 0; inset: 0; content: ""; background: linear-gradient(180deg, rgb(0 0 0 / 22%), rgb(0 0 0 / 32%) 54%, rgb(0 0 0 / 48%)); pointer-events: none; }
+.hero::before { position: absolute; z-index: 1; inset: 0; content: ""; background: linear-gradient(180deg, rgba(10, 23, 19, .54), rgba(10, 23, 19, .58) 52%, rgba(10, 23, 19, .78)); pointer-events: none; }
 .reveal-pending { opacity: 0; transform: translateY(22px); }
 .reveal-visible { opacity: 1; transform: translateY(0); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.25,1); }
 .picture img, .gallery-grid img, .image-tile img { transition: transform .6s cubic-bezier(.2,.7,.25,1); }

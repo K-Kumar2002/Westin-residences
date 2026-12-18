@@ -109,33 +109,15 @@ function animateCounters() {
 }
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const heroVideo = document.querySelector('.hero-video');
+const heroSlides = document.querySelectorAll('.hero-slide');
 
-if (heroVideo) {
-  const startHeroVideo = () => {
-    heroVideo.muted = true;
-    heroVideo.defaultMuted = true;
-    if (!heroVideo.paused) return;
-    const playPromise = heroVideo.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(error => {
-        if (error.name !== 'AbortError') {
-          console.error('Hero video autoplay could not start.', error);
-        }
-      });
-    }
-  };
-
-  heroVideo.addEventListener('error', () => {
-    console.error(`Hero video failed to load: ${heroVideo.currentSrc || heroVideo.src}`, heroVideo.error);
-  });
-
-  if (reduceMotion) {
-    heroVideo.pause();
-  } else {
-    heroVideo.addEventListener('canplay', startHeroVideo, { once: true });
-    startHeroVideo();
-  }
+if (heroSlides.length > 1 && !reduceMotion) {
+  let activeHeroSlide = 0;
+  window.setInterval(() => {
+    heroSlides[activeHeroSlide].classList.remove('is-active');
+    activeHeroSlide = (activeHeroSlide + 1) % heroSlides.length;
+    heroSlides[activeHeroSlide].classList.add('is-active');
+  }, 5000);
 }
 
 if ('IntersectionObserver' in window && !reduceMotion) {
@@ -162,7 +144,7 @@ if ('IntersectionObserver' in window && !reduceMotion) {
     }
   }, { threshold: 0.12 });
 
-  document.querySelectorAll('main > section').forEach(section => {
+  document.querySelectorAll('main > section:not(.hero)').forEach(section => {
     section.classList.add('reveal-pending');
     revealObserver.observe(section);
   });

@@ -1374,6 +1374,95 @@ body.plans-unlocked .unit-card > button::after {
   background: var(--gold);
 }
 
+.hero {
+  overflow: hidden;
+}
+
+.hero::before {
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 23, 19, 0.42), rgba(10, 23, 19, 0.48) 54%, rgba(10, 23, 19, 0.68));
+}
+
+.hero-inner {
+  z-index: 2;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.hero h1 {
+  max-width: 22ch;
+  font-size: clamp(2.1rem, 4.4vw, 3.85rem);
+  line-height: 1.15;
+}
+
+.hero .eyebrow {
+  color: var(--gold-light);
+}
+
+.hero-description {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.hero-highlights {
+  color: #fff;
+  background: rgba(12, 31, 26, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 10px 20px;
+  border: 1px solid rgba(234, 216, 174, 0.28);
+}
+
+.project-film {
+  position: relative;
+  margin: 0 0 20px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  overflow: hidden;
+}
+
+.project-film video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 620px;
+  object-fit: cover;
+  background: var(--deep);
+}
+
+.project-film figcaption {
+  position: static;
+  padding: 10px 16px;
+  background: var(--deep);
+  color: var(--gold-light);
+  border-top: 1px solid rgba(182, 154, 104, 0.3);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+
+.hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.4s ease, transform 6.5s ease-out;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
 .pricing-strip > div {
   display: flex;
   flex-direction: column;

@@ -316,8 +316,13 @@
   </header>
   <main id="main-content">
     <section class="hero" id="top">
-      <video class="hero-video" src="assets/videos/hero.mp4" autoplay muted loop playsinline preload="auto"
-        aria-hidden="true" tabindex="-1"></video>
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide is-active" style="background-image: url('assets/images/hero/hero.jpg')"></div>
+        <div class="hero-slide" style="background-image: url('assets/images/amenities/club-arrival.webp')"></div>
+        <div class="hero-slide" style="background-image: url('assets/images/architecture/architecture.jpg')"></div>
+        <div class="hero-slide" style="background-image: url('assets/images/amenities/swimming-pool.jpg')"></div>
+        <div class="hero-slide" style="background-image: url('assets/images/gallery/terrace.jpg')"></div>
+      </div>
       <div class="shell hero-inner">
         <p class="eyebrow">The Westin Residences Gurugram</p>
         <h1>India's First Standalone<br><em>Westin-Branded Residences</em></h1>
@@ -890,6 +895,12 @@
         </div>
         <a class="text-link" data-enquiry="Private site visit" href="#enquire">Schedule a private visit <span aria-hidden="true">↗</span></a>
       </div>
+      <figure class="project-film">
+        <video controls muted loop playsinline preload="metadata" poster="assets/images/hero/hero.jpg" aria-label="The Westin Residences Gurugram consultant film">
+          <source src="assets/videos/Consultant%20Film.MP4" type="video/mp4">
+        </video>
+        <figcaption>The Westin Residences Gurugram · Consultant &amp; Project Film</figcaption>
+      </figure>
       <div class="gallery-grid">
         <button class="gallery-tile film" type="button" data-image="assets/images/architecture/architecture.jpg"
           data-caption="01 · Aerial view of the project grounds"><img src="assets/images/architecture/architecture.jpg"
