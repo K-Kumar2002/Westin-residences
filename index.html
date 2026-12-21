@@ -13,9 +13,8 @@
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#102a23">
   <link rel="canonical" href="https://theresidencesgurugram.com/">
-  <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico">
-  <link rel="shortcut icon" type="image/x-icon" href="assets/favicon/favicon.ico">
-  <link rel="apple-touch-icon" href="assets/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
@@ -468,9 +467,9 @@
             indoor pool to a 20-seat cinema.</p>
         </div>
         <div class="amenity-showcase" aria-label="Featured amenities">
-          <button class="amenity-card" type="button" data-image="assets/images/amenities/half-olympic-pool.jpg"
-            data-caption="Half-Olympic all-weather lap pool"><img src="assets/images/amenities/half-olympic-pool.jpg"
-              alt="Half-Olympic all-weather indoor lap pool with poolside cabanas" width="1350" height="844"
+          <button class="amenity-card" type="button" data-image="assets/images/amenities/pool-actual.jpg"
+            data-caption="Resort swimming pool with waterfall &amp; sun deck"><img src="assets/images/amenities/pool-actual.jpg"
+              alt="The Westin Residences Gurugram resort swimming pool with waterfall and sun loungers" width="1350" height="844"
               loading="lazy"><span>Swimming pool</span></button>
           <button class="amenity-card" type="button" data-image="assets/images/amenities/club-arrival.webp"
             data-caption="Clubhouse arrival drop-off"><img src="assets/images/amenities/club-arrival.webp"
@@ -488,19 +487,19 @@
             data-caption="Concierge and resident services"><img src="assets/images/amenities/concierge.jpg"
               alt="Concierge desk for resident services" width="1550" height="969" loading="lazy"><span>Resident
               services</span></button>
-          <button class="amenity-card" type="button" data-image="assets/images/amenities/sports-recreation.jpg"
-            data-caption="Outdoor sports &amp; jogging track"><img src="assets/images/amenities/sports-recreation.jpg"
-              alt="Outdoor tennis, pickleball courts and cushioned jogging track" width="1550" height="969" loading="lazy"><span>Sports
+          <button class="amenity-card" type="button" data-image="assets/images/amenities/sports-brochure.jpg"
+            data-caption="Outdoor recreation pavilion &amp; landscaped lawn"><img src="assets/images/amenities/sports-brochure.jpg"
+              alt="Outdoor recreation pavilion and landscaped lawn between residential towers" width="1550" height="969" loading="lazy"><span>Sports
               &amp; recreation</span></button>
         </div>
         <div class="amenity-layout">
           <figure class="amenity-photo">
-            <img src="assets/images/amenities/swimming-pool.jpg" alt="Outdoor resort swimming pool" loading="lazy" width="1350"
+            <img src="assets/images/amenities/pool.jpg" alt="The pool pavilion at The Westin Residences Gurugram" loading="lazy" width="1350"
               height="844">
-            <figcaption>Outdoor resort swimming pool</figcaption>
+            <figcaption>The pool pavilion</figcaption>
           </figure>
           <div class="directory">
-            <details open data-photo="swimming-pool.jpg" data-label="Outdoor resort swimming pool">
+            <details open data-photo="pool.jpg" data-label="The pool pavilion">
               <summary>Pools, hydrotherapy &amp; wellness <small>18</small></summary>
               <ul>
                 <li>All-weather heated indoor pool</li>
@@ -523,7 +522,7 @@
                 <li>Health &amp; nutrition lounge</li>
               </ul>
             </details>
-            <details data-photo="sports-recreation.jpg" data-label="Sports courts &amp; elevated jogging track">
+            <details data-photo="sports-brochure.jpg" data-label="Outdoor recreation pavilion &amp; landscaped lawn">
               <summary>Sports, fitness &amp; active living <small>22</small></summary>
               <ul>
                 <li>Elevated cushioned jogging &amp; walking track</li>
@@ -550,7 +549,7 @@
                 <li>Sports gear &amp; pro-shop desk</li>
               </ul>
             </details>
-            <details data-photo="club-arrival.webp" data-label="Clubhouse arrival &amp; social">
+            <details data-photo="dining-gourmet.jpg" data-label="Curated fine dining &amp; social spaces">
               <summary>Dining, social &amp; entertainment <small>18</small></summary>
               <ul>
                 <li>All-day dining restaurant</li>
@@ -651,10 +650,26 @@
           <p>The masterplan places landscaped greens and pedestrian routes at the centre. Parking sits below ground and
             a perimeter loop connects walking, jogging and cycling routes.</p>
         </div>
-        <button class="full-image picture" type="button" data-image="assets/images/architecture/architecture.jpg"
-          data-caption="Aerial view of the project grounds"><img src="assets/images/architecture/architecture.jpg"
-            alt="Aerial view showing the landscaped grounds, clubhouse and residential towers" width="1550"
-            height="1034" loading="lazy"><span>Explore the architecture ↗</span></button>
+        <div class="masterplan-slider" id="masterplan-slider">
+          <div class="masterplan-track">
+            <button class="full-image picture masterplan-slide is-active" type="button"
+              data-image="assets/images/architecture/site-plan.jpg"
+              data-caption="Site Plan &amp; Masterplan · Zero Vehicle Movement at Ground Level"><img
+                src="assets/images/architecture/site-plan.jpg"
+                alt="Official brochure site plan showing towers T1 to T9, roads, and central greens" width="1600"
+                height="900" loading="lazy"><span>Site Plan &amp; Masterplan ↗</span></button>
+            <button class="full-image picture masterplan-slide" type="button"
+              data-image="assets/images/architecture/architecture.jpg"
+              data-caption="Aerial 3D Masterplan · Clubhouse &amp; Landscaped Grounds"><img
+                src="assets/images/architecture/architecture.jpg"
+                alt="Aerial view showing the landscaped grounds, clubhouse and residential towers" width="1550"
+                height="1034" loading="lazy"><span>Aerial Architecture &amp; Clubhouse ↗</span></button>
+          </div>
+          <div class="masterplan-dots" aria-label="Masterplan slide controls">
+            <button type="button" class="is-active" data-mp-dot="0" aria-label="Show Site Plan">Site Plan</button>
+            <button type="button" data-mp-dot="1" aria-label="Show Aerial Masterplan">Aerial View</button>
+          </div>
+        </div>
         <div class="spec-grid">
           <div>
             <h3>Arrival</h3>
@@ -665,9 +680,8 @@
             <p>Central garden views, tree-lined paths, water features and outdoor recreation.</p>
           </div>
           <div>
-            <h3>Phases</h3>
-            <p>Urban Resort is registered in phases, including residential towers and a clubhouse phase. Verify the
-              registration for your tower.</p>
+            <h3>RERA Registered</h3>
+            <p>Full project is HARERA registered and all towers are launched — RERA Nos. 65, 66, 67 (2024) &amp; 52, 53 (2025).</p>
           </div>
         </div>
       </div>
@@ -698,6 +712,7 @@
           </div>
           <div class="plan-cards">
             <article class="unit-card" data-plan="3.5"><button type="button" data-image="assets/images/plan-2673.jpg"
+                data-plan-label="3.5 BHK · 2,673 sq ft"
                 data-caption="3.5 BHK · 2,673 sq ft"><img src="assets/images/plan-2673.jpg"
                   alt="Floor plan for the 2,673 sq ft residence" width="1200" height="1490" loading="lazy"></button>
               <div>
@@ -710,6 +725,7 @@
               </div>
             </article>
             <article class="unit-card" data-plan="3.5"><button type="button" data-image="assets/images/plan-2939.jpg"
+                data-plan-label="3.5 BHK · 2,939 sq ft"
                 data-caption="3.5 BHK · 2,939 sq ft"><img src="assets/images/plan-2939.jpg"
                   alt="Floor plan for the 2,939 sq ft residence" width="1200" height="1490" loading="lazy"></button>
               <div>
@@ -722,6 +738,7 @@
               </div>
             </article>
             <article class="unit-card" data-plan="4.5"><button type="button" data-image="assets/images/plan-3750.jpg"
+                data-plan-label="4.5 BHK · 3,750 sq ft"
                 data-caption="4.5 BHK · 3,750 sq ft"><img src="assets/images/plan-3750.jpg"
                   alt="Floor plan for the 3,750 sq ft residence" width="1200" height="1490" loading="lazy"></button>
               <div>
@@ -734,6 +751,7 @@
               </div>
             </article>
             <article class="unit-card" data-plan="4.5"><button type="button" data-image="assets/images/plan-3987.jpg"
+                data-plan-label="4.5 BHK · 3,962 sq ft"
                 data-caption="4.5 BHK · 3,962 sq ft"><img src="assets/images/plan-3987.jpg"
                   alt="Brochure floor plan for the 3,962 sq ft residence" width="1200" height="1490"
                   loading="lazy"></button>
@@ -747,6 +765,7 @@
               </div>
             </article>
             <article class="unit-card" data-plan="4.5"><button type="button" data-image="assets/images/plan-4328.jpg"
+                data-plan-label="4.5 BHK · 4,328 sq ft"
                 data-caption="4.5 BHK · 4,328 sq ft"><img src="assets/images/plan-4328.jpg"
                   alt="Floor plan for the 4,328 sq ft residence" width="1200" height="1490" loading="lazy"></button>
               <div>
@@ -895,6 +914,18 @@
         <p>World-class amenities &amp; services, a dedicated team that ensures a deep understanding of your needs, and
           VIP benefits through ONVIA, a fully integrated and comprehensive owner recognition platform, all await owners
           of private residential homes.</p><a class="text-link" data-enquiry="Private site visit" href="#enquire">Schedule a private visit <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hospitality-highlights">
+        <button class="image-tile" type="button" data-image="assets/images/amenities/dining-gourmet.jpg"
+          data-caption="Curated Dining · Multi-cuisine &amp; in-residence culinary experiences"><img
+            src="assets/images/amenities/dining-gourmet.jpg"
+            alt="Gourmet fine dining plating at The Westin Residences" width="800" height="1000"
+            loading="lazy"><span>Fine Dining &amp; Culinary ↗</span></button>
+        <button class="image-tile" type="button" data-image="assets/images/amenities/westin-spa.jpg"
+          data-caption="Heavenly Spa &amp; Wellness · Hot stone therapy &amp; Ayurveda"><img
+            src="assets/images/amenities/westin-spa.jpg"
+            alt="Hot stone spa therapy at the Westin wellness centre" width="1280" height="720"
+            loading="lazy"><span>Heavenly Spa &amp; Wellness ↗</span></button>
       </div>
     </section>
 
@@ -1086,8 +1117,7 @@
             <p>JW Marriott New Delhi Aerocity, Taj City Centre, The Leela Ambience, The Oberoi, The Westin Gurgaon and
               Trident.</p>
           </details>
-          <div class="actions"><a class="button outline" href="https://maps.app.goo.gl/dj2MXbtBrPfn9sTd7"
-              target="_blank" rel="noopener">Get directions ↗</a><a class="text-link" href="#masterplan">Back to the
+          <div class="actions"><a class="button outline" data-enquiry="Private site visit" href="#enquire">Request site visit &amp; directions ↗</a><a class="text-link" href="#masterplan">Back to the
               masterplan ↑</a></div>
         </div>
       </div>
@@ -1192,7 +1222,7 @@
           </article>
           <article class="highlight-card"><span>05 · Delivery</span>
             <h3>Parallel EPC Execution</h3>
-            <p>Kalpataru Projects International and Ahluwalia Contracts India building in parallel across phases.</p>
+            <p>Kalpataru Projects International and Ahluwalia Contracts India building in parallel across all launched towers.</p>
           </article>
           <article class="highlight-card"><span>06 · Ecosystem</span>
             <h3>Marriott ONVIA Benefits</h3>
@@ -1304,18 +1334,8 @@
                 placeholder="Your full name"></label>
             <label>Mobile number
               <span class="phone-input-group">
-                <select name="countryCode" aria-label="Country code">
-                  <option value="+91" selected>IN +91</option>
-                  <option value="+971">AE +971</option>
-                  <option value="+1">US +1</option>
-                  <option value="+44">UK +44</option>
-                  <option value="+65">SG +65</option>
-                  <option value="+61">AU +61</option>
-                  <option value="+966">SA +966</option>
-                  <option value="+974">QA +974</option>
-                  <option value="+49">DE +49</option>
-                  <option value="+81">JP +81</option>
-                </select>
+                <input type="text" name="countryCode" list="country-codes" value="+91" inputmode="tel" required
+                  maxlength="6" placeholder="+91" aria-label="Country code">
                 <input type="tel" name="phone" autocomplete="tel-national" required maxlength="18"
                   placeholder="98765 43210">
               </span>
@@ -1457,16 +1477,8 @@
         </label>
         <label>Mobile number
           <span class="phone-input-group">
-            <select name="countryCode" aria-label="Country code">
-              <option value="+91" selected>IN +91</option>
-              <option value="+971">AE +971</option>
-              <option value="+1">US +1</option>
-              <option value="+44">UK +44</option>
-              <option value="+65">SG +65</option>
-              <option value="+61">AU +61</option>
-              <option value="+966">SA +966</option>
-              <option value="+974">QA +974</option>
-            </select>
+            <input type="text" name="countryCode" list="country-codes" value="+91" inputmode="tel" required
+              maxlength="6" placeholder="+91" aria-label="Country code">
             <input type="tel" name="phone" autocomplete="tel-national" required maxlength="18" placeholder="98765 43210">
           </span>
         </label>
@@ -1475,6 +1487,55 @@
       </form>
     </div>
   </dialog>
+
+  <datalist id="country-codes">
+    <option value="+91">India (+91)</option>
+    <option value="+971">United Arab Emirates (+971)</option>
+    <option value="+1">United States / Canada (+1)</option>
+    <option value="+44">United Kingdom (+44)</option>
+    <option value="+65">Singapore (+65)</option>
+    <option value="+61">Australia (+61)</option>
+    <option value="+966">Saudi Arabia (+966)</option>
+    <option value="+974">Qatar (+974)</option>
+    <option value="+965">Kuwait (+965)</option>
+    <option value="+968">Oman (+968)</option>
+    <option value="+973">Bahrain (+973)</option>
+    <option value="+49">Germany (+49)</option>
+    <option value="+33">France (+33)</option>
+    <option value="+41">Switzerland (+41)</option>
+    <option value="+31">Netherlands (+31)</option>
+    <option value="+39">Italy (+39)</option>
+    <option value="+34">Spain (+34)</option>
+    <option value="+353">Ireland (+353)</option>
+    <option value="+46">Sweden (+46)</option>
+    <option value="+47">Norway (+47)</option>
+    <option value="+45">Denmark (+45)</option>
+    <option value="+43">Austria (+43)</option>
+    <option value="+32">Belgium (+32)</option>
+    <option value="+351">Portugal (+351)</option>
+    <option value="+81">Japan (+81)</option>
+    <option value="+82">South Korea (+82)</option>
+    <option value="+852">Hong Kong (+852)</option>
+    <option value="+86">China (+86)</option>
+    <option value="+60">Malaysia (+60)</option>
+    <option value="+66">Thailand (+66)</option>
+    <option value="+62">Indonesia (+62)</option>
+    <option value="+63">Philippines (+63)</option>
+    <option value="+84">Vietnam (+84)</option>
+    <option value="+64">New Zealand (+64)</option>
+    <option value="+27">South Africa (+27)</option>
+    <option value="+234">Nigeria (+234)</option>
+    <option value="+254">Kenya (+254)</option>
+    <option value="+20">Egypt (+20)</option>
+    <option value="+90">Turkey (+90)</option>
+    <option value="+972">Israel (+972)</option>
+    <option value="+7">Russia (+7)</option>
+    <option value="+55">Brazil (+55)</option>
+    <option value="+52">Mexico (+52)</option>
+    <option value="+94">Sri Lanka (+94)</option>
+    <option value="+977">Nepal (+977)</option>
+    <option value="+880">Bangladesh (+880)</option>
+  </datalist>
 
 </body>
 

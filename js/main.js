@@ -194,3 +194,30 @@ if (updatesTrack && updatesPrev && updatesNext) {
     }, 3500);
   }
 }
+
+const masterplanSlides = document.querySelectorAll('.masterplan-slide');
+const masterplanDots = document.querySelectorAll('[data-mp-dot]');
+
+if (masterplanSlides.length > 1) {
+  let activeMp = 0;
+  let mpPaused = false;
+  const masterplanSlider = document.getElementById('masterplan-slider');
+
+  const showMpSlide = idx => {
+    activeMp = idx % masterplanSlides.length;
+    masterplanSlides.forEach((s, i) => s.classList.toggle('is-active', i === activeMp));
+    masterplanDots.forEach((d, i) => d.classList.toggle('is-active', i === activeMp));
+  };
+
+  masterplanDots.forEach(dot => {
+    dot.addEventListener('click', () => showMpSlide(Number(dot.dataset.mpDot)));
+  });
+
+  if (masterplanSlider && !reduceMotion) {
+    masterplanSlider.addEventListener('mouseenter', () => { mpPaused = true; });
+    masterplanSlider.addEventListener('mouseleave', () => { mpPaused = false; });
+    window.setInterval(() => {
+      if (!mpPaused) showMpSlide(activeMp + 1);
+    }, 4500);
+  }
+}

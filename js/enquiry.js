@@ -8,6 +8,22 @@ const countryField = enquiryForm.elements.countryCode;
 // Paste your deployed Google Apps Script Web App URL here (or in index.html data-lead-endpoint="...")
 const LEAD_ENDPOINT = enquiryForm.dataset.leadEndpoint || '';
 
+function attachCountryCodeBehavior(field) {
+  if (!field) return;
+  field.addEventListener('input', () => {
+    const digits = field.value.replace(/\D/g, '').slice(0, 4);
+    field.value = digits ? `+${digits}` : '+';
+    field.setCustomValidity(digits.length < 1 ? 'Enter a valid country code.' : '');
+  });
+  field.addEventListener('blur', () => {
+    const digits = field.value.replace(/\D/g, '').slice(0, 4);
+    field.value = digits ? `+${digits}` : '+91';
+    field.setCustomValidity('');
+  });
+}
+
+attachCountryCodeBehavior(countryField);
+
 phoneField.addEventListener('input', () => {
   const digits = phoneField.value.replace(/\D/g, '');
   phoneField.setCustomValidity(phoneField.value.trim() && (digits.length < 7 || digits.length > 15) ? 'Enter a valid mobile number.' : '');
@@ -40,6 +56,22 @@ enquiryForm.addEventListener('input', () => {
   formStatus.textContent = '';
 });
 
+const WHATSAPP_NUMBER = '919873510738';
+
+function buildWhatsAppUrl(payload) {
+  const lines = [
+    '*New Enquiry — The Westin Residences Gurugram*',
+    `Name: ${payload.name}`,
+    `Mobile: ${payload.fullPhone}`,
+    payload.email ? `Email: ${payload.email}` : '',
+    payload.home ? `Preferred Residence: ${payload.home}` : '',
+    payload.interest ? `Interest: ${payload.interest}` : '',
+    payload.budget ? `Indicative Budget: ${payload.budget}` : '',
+    payload.message ? `Message: ${payload.message}` : ''
+  ].filter(Boolean);
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
 enquiryForm.addEventListener('submit', async event => {
   event.preventDefault();
   if (enquiryForm.elements.website.value) return;
@@ -60,34 +92,25 @@ enquiryForm.addEventListener('submit', async event => {
     submittedAt: new Date().toISOString()
   };
 
-  if (!LEAD_ENDPOINT) {
-    formStatus.textContent = 'Form validated. Add your Google Apps Script Web App URL in data-lead-endpoint (see google-apps-script/Code.gs) to route leads to Google Sheets, Email & Zoho CRM.';
-    return;
+  const whatsappUrl = buildWhatsAppUrl(payload);
+  const waWindow = window.open(whatsappUrl, '_blank', 'noopener');
+  if (!waWindow) {
+    window.location.assign(whatsappUrl);
   }
 
-  submitButton.disabled = true;
-  const originalLabel = submitButton.textContent;
-  submitButton.textContent = 'Submitting...';
-
-  try {
-    const response = await fetch(LEAD_ENDPOINT, {
+  if (LEAD_ENDPOINT) {
+    fetch(LEAD_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    unlockFloorPlans();
-    enquiryForm.reset();
-    if (countryField) countryField.value = '+91';
-    if (enquiryForm.elements.consent) enquiryForm.elements.consent.checked = true;
-    formStatus.textContent = 'Thank you. Your private enquiry has been received by our advisory desk.';
-  } catch (error) {
-    console.error('Lead submission failed:', error);
-    formStatus.textContent = 'Unable to submit right now. Please message us on WhatsApp or call our advisory desk.';
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = originalLabel;
+    }).catch(error => console.error('Lead endpoint failed:', error));
   }
+
+  unlockFloorPlans();
+  enquiryForm.reset();
+  if (countryField) countryField.value = '+91';
+  if (enquiryForm.elements.consent) enquiryForm.elements.consent.checked = true;
+  formStatus.textContent = 'Opening WhatsApp with your enquiry details. Our advisory desk will respond shortly.';
 });
 
 submitButton.disabled = false;
@@ -117,6 +140,7 @@ window.addEventListener('plan-unlock-required', event => {
 
 if (planUnlockDialog && planUnlockForm) {
   const unlockPhone = planUnlockForm.elements.phone;
+  attachCountryCodeBehavior(planUnlockForm.elements.countryCode);
   unlockPhone.addEventListener('input', () => {
     const digits = unlockPhone.value.replace(/\D/g, '');
     unlockPhone.setCustomValidity(unlockPhone.value.trim() && (digits.length < 7 || digits.length > 15) ? 'Enter a valid mobile number.' : '');

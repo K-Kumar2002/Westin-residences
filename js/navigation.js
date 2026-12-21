@@ -42,11 +42,13 @@ document.addEventListener('keydown', event => {
   }
 });
 
-favoritesButton.addEventListener('click', () => {
-  const isSaved = favoritesButton.getAttribute('aria-pressed') !== 'true';
-  favoritesButton.setAttribute('aria-pressed', String(isSaved));
-  favoritesButton.setAttribute('aria-label', isSaved ? 'Remove from favorites' : 'Add to favorites');
-});
+if (favoritesButton) {
+  favoritesButton.addEventListener('click', () => {
+    const isSaved = favoritesButton.getAttribute('aria-pressed') !== 'true';
+    favoritesButton.setAttribute('aria-pressed', String(isSaved));
+    favoritesButton.setAttribute('aria-label', isSaved ? 'Remove from favorites' : 'Add to favorites');
+  });
+}
 
 const heroSection = document.querySelector('.hero');
 const chipsRow = document.querySelector('.pd-chips-row');
