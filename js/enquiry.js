@@ -113,6 +113,51 @@ enquiryForm.addEventListener('submit', async event => {
   formStatus.textContent = 'Opening WhatsApp with your enquiry details. Our advisory desk will respond shortly.';
 });
 
+const heroEnquiryForm = document.querySelector('.hero-enquiry-card');
+if (heroEnquiryForm) {
+  const heroCountry = heroEnquiryForm.elements.countryCode;
+  const heroPhone = heroEnquiryForm.elements.phone;
+  const heroStatus = heroEnquiryForm.querySelector('.form-status');
+  attachCountryCodeBehavior(heroCountry);
+  heroPhone.addEventListener('input', () => {
+    const digits = heroPhone.value.replace(/\D/g, '');
+    heroPhone.setCustomValidity(heroPhone.value.trim() && (digits.length < 7 || digits.length > 15) ? 'Enter a valid mobile number.' : '');
+  });
+  heroEnquiryForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (heroEnquiryForm.elements.website?.value) return;
+    const cc = heroCountry ? heroCountry.value : '+91';
+    const raw = heroPhone.value.trim();
+    const payload = {
+      name: heroEnquiryForm.elements.name.value.trim(),
+      countryCode: cc,
+      phone: raw,
+      fullPhone: `${cc} ${raw}`.trim(),
+      email: heroEnquiryForm.elements.email.value.trim(),
+      home: heroEnquiryForm.elements.home.value,
+      interest: heroEnquiryForm.elements.interest.value,
+      budget: '',
+      message: 'Hero Quick Enquiry',
+      sourceUrl: window.location.href,
+      submittedAt: new Date().toISOString()
+    };
+    const url = buildWhatsAppUrl(payload);
+    const win = window.open(url, '_blank', 'noopener');
+    if (!win) window.location.assign(url);
+    if (LEAD_ENDPOINT) {
+      fetch(LEAD_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+    unlockFloorPlans();
+    heroEnquiryForm.reset();
+    if (heroCountry) heroCountry.value = '+91';
+    if (heroStatus) heroStatus.textContent = 'Opening WhatsApp with your enquiry details.';
+  });
+}
+
 submitButton.disabled = false;
 
 const planUnlockDialog = document.querySelector('.plan-unlock-dialog');
